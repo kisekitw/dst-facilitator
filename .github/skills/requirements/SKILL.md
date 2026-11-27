@@ -43,14 +43,14 @@ The result is a structured backlog of kite- and sea-level requirements. It **won
 Persona / Goal: <persona> / <user goal>
 Source stories: <story names and numbers>
 
-| Activity (kite) | A1 <activity> | A1 <activity> | A2 <activity> | A2 <activity> |
+| Backbone (kite) | K1 <backbone activity> | K1 <backbone activity> | K2 <backbone activity> | K2 <backbone activity> |
 |---|---|---|---|---|
-| Backbone steps | B1 <step> | B2 <step> | B3 <step> | B4 <step> |
+| Steps | B1 <step> | B2 <step> | B3 <step> | B4 <step> |
 | Source sentences | S1-1 | S1-2,3 | S1-4 | S1-5 |
 | Stories (sea) | US-1 <…> (S1-1) | US-3 <…> (S1-2) | US-5 <…> (S1-4) | US-7 <…> (S1-5) |
 | | US-2 <…> (S2-1) | US-4 <…> (S1-3) | US-6 <…> (A:S1-4) | |
-| ---- Slice 1: walking skeleton ---- | | | | |
-| ---- Slice 2 ---- | | | | |
+| Slice 1: Walking Skeleton · goal: <one-line business goal inferred from its stories> | | | | |
+| Slice 2 · goal: <…> | | | | |
 
 ## Backbone merge / removal suggestions
 - Merge B2 + B3: <reason> (S1-2..4)
@@ -61,67 +61,58 @@ Source stories: <story names and numbers>
 ```
 (`A:S1-4` means the story comes from an annotation on sentence S1-4.)
 
+Each slice's goal is written by the facilitator, inferred from that slice's stories, and is never left blank.
+
 ## User story map diagram (Mermaid)
 
-The layout follows Jeff Patton's story map ([The New User Story Backlog is a Map](https://jpattonassociates.com/the-new-backlog/)): persona and goal on top, then activities, then steps as the backbone, then tasks grouped into slices.
+The layout follows Jeff Patton's story map ([The New User Story Backlog is a Map](https://jpattonassociates.com/the-new-backlog/)): persona and goal on top; the blue backbone row (kite-level groups); pink steps beneath it as columns; yellow stories under each step, grouped into slices; and one green box per slice on the right holding the slice name and its goal. There are no dashed slice lines, no human-gate box, and no arrows.
 
 Color legend:
 
 | Color | Meaning |
 |---|---|
-| Green | User goal |
-| Blue | Activities |
-| Pink | Backbone steps |
-| Yellow | User tasks / stories |
-| Dashed grey bands | Release slices |
-| Amber | Human gate |
+| Green | User goal and slice name/goal boxes |
+| Blue | Backbone |
+| Pink | Steps |
+| Yellow | User stories |
 
-Limitation: Mermaid auto-layout may not align tasks exactly under their step, so every label keeps its trace ID (e.g., `S1-2`).
+`block-beta` places each story exactly under its step.
 
 ```mermaid
-flowchart TB
-  U(["👤 &lt;persona&gt;"]) --- G["💎 &lt;user goal&gt;"]
+block-beta
+  columns 13
+  U["👤 User / persona"]:2 G["💎 User goal"]:2 space:9
 
-  subgraph A1["Activity: &lt;kite activity 1&gt;"]
-    direction LR
-    B1["B1 &lt;step&gt;<br/>S1-1"] --> B2["B2 &lt;step&gt;<br/>S1-2"]
-  end
-  subgraph A2["Activity: &lt;kite activity 2&gt;"]
-    direction LR
-    B3["B3 &lt;step&gt;<br/>S1-3"] --> B4["B4 &lt;step&gt;<br/>S1-4"]
-  end
-  G --> A1 --> A2
+  A1["Backbone 1"]:3 A2["Backbone 2"]:4 A3["Backbone 3"]:4 space:2
+  s1["Step"] s2["Step"] s3["Step"] s4["Step"] s5["Step"] s6["Step"] s7["Step"] s8["Step"] s9["Step"] s10["Step"] s11["Step"] space:2
 
-  subgraph SL1["┄┄ Slice 1 · walking skeleton ┄┄"]
-    direction LR
-    US1["US-1 (S1-1)"] ~~~ US3["US-3 (S1-2)"] ~~~ US5["US-5 (S1-3)"] ~~~ US7["US-7 (S1-4)"]
+  block:S1:11
+    columns 11
+    a1["US"] a2["US"] a3["US"] a4["US"] a5["US"] a6["US"] a7["US"] a8["US"] a9["US"] a10["US"] a11["US"]
+    b1["US"] b2["US"] b3["US"] b4["US"] b5["US"] b6["US"] b7["US"] b8["US"] b9["US"] b10["US"] b11["US"]
   end
-  subgraph SL2["┄┄ Slice 2 · thicken B1+B2 ┄┄"]
-    direction LR
-    US2["US-2 (S2-1)"] ~~~ US4["US-4 (S1-2)"]
-  end
-  subgraph SL3["┄┄ Slice 3 · thicken B3+B4 ┄┄"]
-    direction LR
-    US6["US-6 (A:S1-3)"] ~~~ US8["US-8 (S1-4)"]
-  end
-  A1 & A2 ~~~ SL1 ~~~ SL2 ~~~ SL3
+  R1["📄 Release Slice 1: Walking Skeleton<br/><br/>🎯 Goal: &lt;one simple business<br/>transaction runs end to end&gt;"]:2
 
-  GATE{{"⏸ Suggest merge / removal · wait for human confirmation"}}
-  SL3 -.-> GATE
+  block:S2:11
+    columns 11
+    c1["US"] c2["US"] c3["US"] c4["US"] c5["US"] c6["US"] c7["US"] c8["US"] c9["US"] c10["US"] c11["US"]
+    d1["US"] d2["US"] space d4["US"] d5["US"] space:2 d8["US"] d9["US"] space d11["US"]
+  end
+  R2["📄 Release Slice 2<br/><br/>🎯 Goal: &lt;business outcome<br/>this slice delivers&gt;"]:2
 
+  classDef persona fill:#eef4fb,stroke:#7b9cc4,color:#1d3557
   classDef goal fill:#e3f5df,stroke:#7bb36e,color:#1a3d14
-  classDef persona fill:#eef4fb,stroke:#7b9cc4
+  classDef act fill:#cfe3fb,stroke:#5b8bd0,color:#10305c
   classDef step fill:#f9cfd9,stroke:#c46a80,color:#4a1020
   classDef task fill:#fdf3a6,stroke:#c9b23c,color:#3d3300
-  classDef gate fill:#fde68a,stroke:#b45309,color:#5a2a00
+  classDef doc fill:#e3f5df,stroke:#7bb36e,color:#1a3d14
   class U persona
   class G goal
-  class B1,B2,B3,B4 step
-  class US1,US2,US3,US4,US5,US6,US7,US8 task
-  class GATE gate
-  style A1 fill:#cfe3fb,stroke:#5b8bd0
-  style A2 fill:#cfe3fb,stroke:#5b8bd0
-  style SL1 fill:#f7f7f7,stroke:#999,stroke-dasharray:6 4
-  style SL2 fill:#f7f7f7,stroke:#999,stroke-dasharray:6 4
-  style SL3 fill:#f7f7f7,stroke:#999,stroke-dasharray:6 4
+  class A1,A2,A3 act
+  class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11 step
+  class a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,d1,d2,d4,d5,d8,d9,d11 task
+  class R1,R2 doc
+
+  style S1 fill:#ffffff,stroke:#ffffff
+  style S2 fill:#ffffff,stroke:#ffffff
 ```
