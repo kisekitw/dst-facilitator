@@ -46,3 +46,32 @@ Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 ## Assumptions
 - <unconfirmed assumptions to check with the user>
 ```
+
+## Domain story diagram (Mermaid)
+
+Actors are round nodes, used once per story (G1, G2); work objects are boxes and may repeat as separate nodes (G3); each activity is an arrow labeled "<sentence no.> <verb>" (G4–G6); annotations are flag nodes joined with dotted links (G7).
+
+The diagram is generated from the sentence table above; the table stays the source of truth.
+
+```mermaid
+flowchart LR
+  %% Actors: one node per role, used once per story (G1, G2)
+  A1(["👤 &lt;role A&gt;"])
+  A2(["👤 &lt;role B&gt;"])
+  S1(["🖥️ &lt;system&gt;"])
+
+  %% Work objects: may repeat, so each use gets its own node (G3)
+  W1["📄 &lt;work object 1&gt;"]
+  W2["📄 &lt;work object 2&gt;"]
+  W1b["📄 &lt;work object 1&gt;"]
+
+  %% Sentences: who does what with what, to whom (G4, G5, G6)
+  A1 -- "1 &lt;verb&gt;" --> W1 -- "1 to" --> A2
+  A2 -- "2 &lt;verb&gt;" --> W2 -- "2 in" --> S1
+  S1 -- "3 &lt;verb&gt;" --> W1b -- "3 to" --> A1
+
+  %% Annotations: attach to a sentence or element (G7)
+  N1>"Sentence 2: &lt;variation / edge case&gt;"]
+  N1 -.- W2
+  N0>"Setting: &lt;when and where&gt; · TO-BE · PURE · kite level"]
+```
