@@ -1,56 +1,56 @@
 ---
 name: slicing
-description: 把已確認的 User Story Map 切成 sprint 切片（walking skeleton 優先、每 sprint 兩個 backbone 步驟），含粒度檢查、追溯計數與評測用 golden set / failure taxonomy。產出或審查切片計畫時使用。
+description: Slice a confirmed user story map into sprints (walking skeleton first, two backbone steps per sprint), with granularity checks, trace counts, and a golden set and failure taxonomy for evaluation. Use when producing or reviewing a slice plan.
 ---
 
-# 切片規則
+# Slicing Rules
 
-依據：Patton（story map、walking skeleton、prioritize the ribs not the backbone）、Cockburn（Walking Skeleton、Elephant Carpaccio）、Wake INVEST (2003)、Domain Storytelling ch4 / ch11 的粒度層級、Loop × Harness 課程投影片（3-2、4-2）。前提：map 已經人工確認。
+Sources: Patton (story mapping, walking skeleton, prioritize the ribs, not the backbone); Cockburn (Walking Skeleton, Elephant Carpaccio); Wake, INVEST (2003); the goal levels from *Domain Storytelling*; the Loop × Harness course deck (evaluation modules). Precondition: the story map has been confirmed by a human.
 
-## 規則
+## Rules
 
-| ID | 規則 |
+| ID | Rule |
 |---|---|
-| S1 | **Walking skeleton 先於功能 (Cockburn, Patton)：** Slice 1 橫跨該 backbone 的**所有**步驟，每步恰好一張**最薄**的 story，端到端可走完一筆簡單業務交易。先打通骨架、整理結構（refactor before features），再加厚。 |
-| S2 | **每 sprint 一條 backbone 的兩個步驟：** skeleton 之後，每個 sprint 加厚同一條 backbone 的約 2 個步驟。約 6 步的 backbone ≈ 1 個 skeleton sprint + 3 個加厚 sprint；「約 4 sprint」是啟發式，不是硬門檻。 |
-| S3 | **禁止純增量：** 不能把前幾步做完、到後面 sprint 才第一次端到端（Patton：只增量不迭代接近瀑布）。發布策略可以跨多個 sprint，與開發策略分開。 |
-| S4 | **最薄切片定義：** 讓 actor 完成該步驟的最小可觀察結果（sea 層級、可示範），通過 INVEST；同分時取 size 最小 → priority 高 → ID 小，結果可重現。 |
-| S5 | **太粗：** 一張 story 追溯到 ≥ 2 個 kite 層級 backbone 活動，或等於整段旅程，或明顯不 Small（INVEST）。→ 不自行拆，問使用者是否對該活動再做更細的領域故事。 |
-| S6 | **太細：** 落到 fish / clam 層級（UI 操作、只剩前置條件、沒有可獨立有意義的結果），或不 Valuable（INVEST）。→ 建議併回所屬 sea 層級 story 或降為任務 / 驗收例子。 |
-| S7 | **追溯計數：** 每張 story 必須追溯到領域故事句子編號；統計每個 activity 被幾張 story 覆蓋。覆蓋 0 的「要支援」activity、或無來源的 story，皆為 FAIL。 |
-| S8 | 每張 story 恰好指派到一個 slice（無遺漏、無重複）。 |
+| S1 | **Walking skeleton before features (Cockburn, Patton):** Slice 1 spans **every** step of the backbone, with exactly one **thinnest** story per step, so one simple business transaction runs end to end. Get the skeleton working and refactor the structure first, then add features. |
+| S2 | **Two backbone steps per sprint:** After the skeleton, each sprint thickens about 2 steps of the same backbone. A backbone of about 6 steps ≈ 1 skeleton sprint + 3 thickening sprints. "About 4 sprints" is a heuristic, not a hard gate. |
+| S3 | **No pure incremental delivery:** Don't finish the first few steps and reach end-to-end only in a later sprint (Patton: incrementing without iterating is close to waterfall). Release strategy may span several sprints and can differ from development strategy. |
+| S4 | **Thinnest slice:** The smallest observable result that lets the actor complete the step (sea level, demonstrable), passing INVEST. Break ties by smallest size, then highest priority, then lowest ID, so results are reproducible. |
+| S5 | **Too coarse:** A story traces to 2 or more kite-level backbone activities, equals the whole journey, or is clearly not Small (INVEST). → Don't split it silently; ask the user whether to run a finer-grained domain story for that activity. |
+| S6 | **Too fine:** A story drops to fish or clam level (UI interactions, preconditions only, no independently meaningful result), or isn't Valuable (INVEST). → Suggest merging it back into its sea-level story or demoting it to a task or acceptance example. |
+| S7 | **Trace counts:** Every story traces to domain story sentence numbers, and each activity's story coverage is counted. A supported activity with zero coverage, or a story with no source, is a FAIL. |
+| S8 | Every story is assigned to exactly one slice (none missing, none duplicated). |
 
-## 追溯計數表模板
+## Trace table template
 
-| 句子 | Activity | Backbone | Stories | 覆蓋數 | Slice |
+| Sentence | Activity | Backbone | Stories | Coverage | Slice |
 |---|---|---|---|---|---|
-| S1-1 | <動詞 + 工作物件> | B1 | US-1, US-2 | 2 | 1, 2 |
+| S1-1 | <verb + work object> | B1 | US-1, US-2 | 2 | 1, 2 |
 | S1-4 | <…> | B3 | — | 0 ⚠ | — |
 
-## 評測：Golden Set 與 Failure Taxonomy（Loop × Harness 3-2、4-2）
+## Evaluation: golden set and failure taxonomy (Loop × Harness)
 
-- **Eval Set** 是固定題目，**Golden Set** 是每題的期待結果；比較版本時要考同一組題。Golden ≠ 逐字相同：固定的是關鍵事實、必含項與不得出現項。
-- Eval Set 至少涵蓋 **normal / edge / failure** 三種情境，刻意找會跌倒的地方，不只測 happy path。
-- 起步約 10 題的小型代表題；真實失敗出現後，分類並補成永久考題。
+- The **eval set** is a fixed set of cases; the **golden set** is the expected result for each case. Compare versions on the same cases. Golden ≠ exact wording: what's fixed is the key facts, must-include items, and must-not-include items.
+- Cover at least **normal, edge, and failure** cases. Deliberately look for where the agent will stumble, not just the happy path.
+- Start with about 10 representative cases. When a real failure appears, classify it and add it as a permanent case.
 
-Golden case 範例：
+Golden case example:
 
 ```yaml
 id: GS-03
-input: <已確認的 story map + 領域故事>
+input: <confirmed story map + domain stories>
 expect:
-  must: [slice1 覆蓋所有 backbone 步驟, 每步一張 story, 每張 story 有來源句子]
-  must_not: [一張 story 跨兩個 backbone 欄位, 後期才第一次端到端]
+  must: [slice 1 covers every backbone step, one story per step, every story has a source sentence]
+  must_not: [a story spanning two backbone columns, first end-to-end run only in a late sprint]
 ```
 
-Failure taxonomy（先求穩定、可行動，不要分太細）：
+Failure taxonomy (keep it stable and actionable; don't over-split):
 
-| Type | 症狀 |
+| Type | Symptom |
 |---|---|
-| `UNTRACED_STORY` | story 沒有來源句子或句子不存在 |
-| `UNSUPPORTED_CLAIM` | 加入領域故事沒有的行為或事實 |
-| `TOO_COARSE` / `TOO_FINE` | 違反 S5 / S6 |
-| `SKELETON_INCOMPLETE` | Slice 1 沒覆蓋所有步驟，或一步多張 |
-| `PURE_INCREMENTAL` | 違反 S3 |
-| `DOUBLE_ASSIGN` / `UNASSIGNED` | 違反 S8 |
-| `BLIND_EXPERT_COPY` | 照抄專家的現成解法為 TO-BE，未提出質疑（ch11 Limitations） |
+| `UNTRACED_STORY` | Story has no source sentence, or the sentence doesn't exist |
+| `UNSUPPORTED_CLAIM` | Adds behavior or facts not in the domain stories |
+| `TOO_COARSE` / `TOO_FINE` | Violates S5 / S6 |
+| `SKELETON_INCOMPLETE` | Slice 1 misses a step, or has more than one story per step |
+| `PURE_INCREMENTAL` | Violates S3 |
+| `DOUBLE_ASSIGN` / `UNASSIGNED` | Violates S8 |
+| `BLIND_EXPERT_COPY` | Copies an expert's ready-made solution into the TO-BE story without challenge |
