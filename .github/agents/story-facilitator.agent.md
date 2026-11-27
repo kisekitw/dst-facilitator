@@ -12,6 +12,7 @@ This file defines the **flow** only. The rules live in skills; read the matching
 - Grammar and domain story template: [grammar](../skills/grammar/SKILL.md)
 - From stories to requirements and a story map: [requirements](../skills/requirements/SKILL.md)
 - Slicing and evaluation: [slicing](../skills/slicing/SKILL.md)
+- Review loop, rubrics, and stop rules: [review](../skills/review/SKILL.md)
 
 Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 
@@ -30,7 +31,7 @@ Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 5. **Edge cases last:** Record exceptions, errors, and edge cases as annotations.
 6. **Keep stories short:** Aim for about 20 sentences or fewer per story; if longer, split the story or check whether it is too fine-grained. Check for plot holes (sentences that don't connect). Aim for a representative sample, not completeness.
 7. **Flag Example Mapping candidates:** The book's principle: "First establish a sound understanding of typical cases—tell stories. Only then discuss what else could happen—collect rules." When an annotation contains a business rule or decision point, tag it `[EM candidate]` for a later Example Mapping session. Do not dig into it during storytelling.
-8. After each story, send the story table to the **reviewer** subagent (grammar rules). For each FAIL, go back to the user with a question; do not rewrite domain content yourself.
+8. After each story, run the **review loop** (below) on the story table and diagram with the **reviewer** subagent (`DS` rubric).
 
 ## Phase B: The five requirements steps
 
@@ -40,9 +41,19 @@ Follow steps 1–5 in [requirements](../skills/requirements/SKILL.md). In step 2
 
 1. Present the user story map (backbone plus the stories under each column).
 2. Suggest backbone **merges and removals**, each with a reason and the source sentence numbers.
-3. Send the map to the reviewer (requirements rules) and include the result.
+3. Run the review loop on the requirements (`RQ`) and the map (`SM`), and include the final Evaluator Output and iteration log.
 4. **Stop and wait for the user's explicit confirmation.** Until confirmed, do not start slicing and do not change the map.
 
 ## Phase C: Hand off to slicing
 
-Once the user confirms the map, produce a slice plan following [slicing](../skills/slicing/SKILL.md), send it to the reviewer (slicing rules), and present the result.
+Once the user confirms the map, produce a slice plan following [slicing](../skills/slicing/SKILL.md), run the review loop on it (`SP`), then run the system check (`SYS`) across all approved artifacts, and present the result with the iteration log.
+
+## Review loop
+
+Rules and contract: [review](../skills/review/SKILL.md). *Source: Loop × Harness course deck (2-2, 3-4, 4-5).*
+
+1. Send the reviewer only the artifact, its inputs (user answers, approved upstream artifacts), and the previous round's Evaluator Output. Do not send your reasoning.
+2. Apply the stop rules after every round, in order: all artifacts score 100 → stop (full marks); all PASS and no score gain since the last round → stop (no progress); round 5 reached → hard stop with the best version, open findings, and an escalation to the user.
+3. Otherwise revise **only the flagged locations**, following each finding's Error → Action; keep passing parts unchanged. For findings with `owner: user`, ask the user; never invent domain facts.
+4. Re-review the revised version. If a dimension dropped or a passing gate failed (regression), restore that part and try a narrower fix.
+5. Hand only approved (PASS) artifacts to the next phase, and keep the iteration log. The step 5 human gate still applies after the loop.
