@@ -31,6 +31,8 @@ total = 100 × Σ(w × score) / (5 × Σw)        rounded to 1 decimal
 - The dimension floor (no score below 3) stops a single broken dimension from being averaged away. *(3-3: "total score hides incidents".)*
 - Any failed hard gate makes the verdict FAIL regardless of the total.
 
+**R8 (decision source):** Every decision or open question is tagged `[AGENT]` (the agent inferred it), `[USER]` (discussed and confirmed with the user), or `[OPEN]` (raised with the user, who doesn't know or hasn't decided; list it as an open issue). An untagged decision, or an `[AGENT]` inference presented as a `[USER]` decision, is a finding.
+
 ## Rubric: domain story (`DS`, v1)
 
 Applies to the sentence table and its Mermaid diagram (grammar G1–G10 and the diagram rules). The sentence table is the source of truth.
@@ -82,7 +84,7 @@ Applies to the user story map table and its `block-beta` diagram (template, lege
 
 | Dim | Name | Rules | w | 1 | 3 | 5 |
 |---|---|---|---|---|---|---|
-| SM-D1 | Template completeness | map template | 2 | Several template sections missing | All sections present; merge/removal suggestions lack reasons or sentence numbers | Persona/goal, source stories, Backbone, Steps, source sentences, stories, slice rows, merge/removal suggestions (reason + sentence numbers), open questions |
+| SM-D1 | Template completeness | map template, R8 | 2 | Several template sections missing | All sections present; merge/removal suggestions lack reasons or sentence numbers; or a decision is untagged | Persona/goal, source stories, Backbone, Steps, source sentences, stories, slice rows, merge/removal suggestions (reason + sentence numbers), open questions tagged `[AGENT]` / `[USER]` / `[OPEN]` |
 | SM-D2 | Backbone and Steps | map template, R2, R5, R7 | 3 | Blue row holds steps or stories; steps not in time order | Rows correct; one step lacks source sentences or sits under the wrong backbone | Blue row = Backbone (kite groups); pink row = Steps in time order, each with source sentences; a request and its reply are one story when they achieve one actor goal (R7) |
 | SM-D3 | Story placement | map template, R5 | 2 | Stories not under steps or not grouped into slices | Placement right; slice grouping unclear in one place | Every yellow story under exactly one step and in exactly one slice row |
 | SM-D4 | Slice boxes | map template | 1 | Slice boxes missing | Boxes present; a goal is generic | One green box per slice with its name and a specific goal inferred from its stories |
