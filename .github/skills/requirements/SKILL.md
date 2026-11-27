@@ -35,6 +35,7 @@ The result is a structured backlog of kite- and sea-level requirements. It **won
 | R4 | Each new sentence maps to exactly one requirement; every requirement has a source sentence number. |
 | R5 | Each story sits under one backbone column; the backbone runs left to right in time order. |
 | R6 | At step 5, after presenting the map and merge/removal suggestions, the agent stopped to wait for human confirmation. |
+| R7 | Merge a request activity and its reply into one user story when together they achieve the actor's goal. The backbone lists user goals, not individual activities, so merge or split sentences accordingly. Example: US-1 查詢某時段可用的會議室 = S1-1 (員工 查詢 可用會議室) + S1-2 (預約系統 提供 可用會議室清單 給 員工). Source: Hofer & Schwentner, *Domain Storytelling* (Addison-Wesley), Chapter 11 "Working with Requirements", section "A Recipe for Breaking Down a Domain Story"; in the Alphorn example (Fig. 11.2 to 11.4), "Customer asks for offer" and "Salesperson offers contract for car" are condensed into one kite-level requirement, "offer contract". |
 
 ## User story map template
 

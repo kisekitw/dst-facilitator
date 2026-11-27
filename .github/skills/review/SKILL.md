@@ -78,12 +78,12 @@ Applies to the kite- and sea-level requirements from steps 1–4 of the requirem
 
 ## Rubric: story map (`SM`, v1)
 
-Applies to the user story map table and its `block-beta` diagram (template, legend, Backbone and Steps rules in the requirements skill).
+Applies to the user story map table and its `block-beta` diagram (template, legend, Backbone and Steps rules, and R7 in the requirements skill).
 
 | Dim | Name | Rules | w | 1 | 3 | 5 |
 |---|---|---|---|---|---|---|
 | SM-D1 | Template completeness | map template | 2 | Several template sections missing | All sections present; merge/removal suggestions lack reasons or sentence numbers | Persona/goal, source stories, Backbone, Steps, source sentences, stories, slice rows, merge/removal suggestions (reason + sentence numbers), open questions |
-| SM-D2 | Backbone and Steps | map template, R2, R5 | 3 | Blue row holds steps or stories; steps not in time order | Rows correct; one step lacks source sentences or sits under the wrong backbone | Blue row = Backbone (kite groups); pink row = Steps in time order, each with source sentences |
+| SM-D2 | Backbone and Steps | map template, R2, R5, R7 | 3 | Blue row holds steps or stories; steps not in time order | Rows correct; one step lacks source sentences or sits under the wrong backbone | Blue row = Backbone (kite groups); pink row = Steps in time order, each with source sentences; a request and its reply are one story when they achieve one actor goal (R7) |
 | SM-D3 | Story placement | map template, R5 | 2 | Stories not under steps or not grouped into slices | Placement right; slice grouping unclear in one place | Every yellow story under exactly one step and in exactly one slice row |
 | SM-D4 | Slice boxes | map template | 1 | Slice boxes missing | Boxes present; a goal is generic | One green box per slice with its name and a specific goal inferred from its stories |
 | SM-D5 | Legend and diagram | map diagram rules | 2 | Colours wrong; dashed slice lines, a human-gate box, or arrows | Legend right; minor layout drift | Green/blue/pink/yellow legend matches; `block-beta`; stories sit under their step; no dashed lines, gate box, or arrows |
@@ -93,6 +93,8 @@ Applies to the user story map table and its `block-beta` diagram (template, lege
 | SM-HG1 | A slice goal is blank. |
 | SM-HG2 | The diagram does not render, or contradicts the table (a story under a different step, a missing step). |
 | SM-HG3 | A step has no source sentence. |
+
+**R7 (merge):** Merge a request activity and its reply into one user story when together they achieve the actor's goal. The backbone lists user goals, not individual activities, so merge or split sentences accordingly. Example: US-1 查詢某時段可用的會議室 = S1-1 (員工 查詢 可用會議室) + S1-2 (預約系統 提供 可用會議室清單 給 員工). *Source: Hofer & Schwentner, Domain Storytelling (Addison-Wesley), Chapter 11 "Working with Requirements", section "A Recipe for Breaking Down a Domain Story"; in the Alphorn example (Fig. 11.2 to 11.4), "Customer asks for offer" and "Salesperson offers contract for car" are condensed into one kite-level requirement, "offer contract".*
 
 ## Rubric: slice plan (`SP`, v1)
 
