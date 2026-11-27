@@ -49,29 +49,43 @@ Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 
 ## Domain story diagram (Mermaid)
 
-Actors are round nodes, used once per story (G1, G2); work objects are boxes and may repeat as separate nodes (G3); each activity is an arrow labeled "<sentence no.> <verb>" (G4–G6); annotations are flag nodes joined with dotted links (G7).
+Each sentence is drawn as subject, verb, object: the activity arrow starts at the **actor** node, carries **only the sentence number and the verb** (e.g. `② borrow`), and points to a **separate work-object node** (G4–G6). The actor and the work object are never written inside the arrow label. If the sentence has a receiver, a second arrow from the work object to that actor carries only a preposition (`to`, `from`, `in`) and no number, since each sentence is numbered once.
+
+Actors are round nodes, used once per story (G1, G2); work objects are boxes, one node per use (G3); annotations are flag nodes joined with dotted links (G7); the whole-story setting annotation stands alone.
 
 The diagram is generated from the sentence table above; the table stays the source of truth.
+
+Example: ① Library system shows book list to Library member. ② Library member borrows book from Library system. ③ Library system records loan record. ④ Library system marks book.
 
 ```mermaid
 flowchart LR
   %% Actors: one node per role, used once per story (G1, G2)
-  A1(["👤 &lt;role A&gt;"])
-  A2(["👤 &lt;role B&gt;"])
-  S1(["🖥️ &lt;system&gt;"])
+  R(["👤 Library member"])
+  SYS(["🖥️ Library system"])
 
-  %% Work objects: may repeat, so each use gets its own node (G3)
-  W1["📄 &lt;work object 1&gt;"]
-  W2["📄 &lt;work object 2&gt;"]
-  W1b["📄 &lt;work object 1&gt;"]
+  %% Work objects: one node per use, may repeat (G3)
+  W1["📄 book list"]
+  W2["📕 book"]
+  W3["📄 loan record"]
+  W4["📕 book"]
 
-  %% Sentences: who does what with what, to whom (G4, G5, G6)
-  A1 -- "1 &lt;verb&gt;" --> W1 -- "1 to" --> A2
-  A2 -- "2 &lt;verb&gt;" --> W2 -- "2 in" --> S1
-  S1 -- "3 &lt;verb&gt;" --> W1b -- "3 to" --> A1
+  %% One sentence = actor -- "n verb" --> work object -- preposition --> receiver (G4-G6)
+  SYS -- "① show" --> W1 -- "to" --> R
+  R -- "② borrow" --> W2 -- "from" --> SYS
+  SYS -- "③ record" --> W3
+  SYS -- "④ mark" --> W4
 
-  %% Annotations: attach to a sentence or element (G7)
-  N1>"Sentence 2: &lt;variation / edge case&gt;"]
-  N1 -.- W2
-  N0>"Setting: &lt;when and where&gt; · TO-BE · PURE · kite level"]
+  %% Annotations attach to a sentence or element (G7)
+  N2>"② Only an available book can be borrowed"]
+  N2 -.- W2
+  N4>"④ book status: on loan"]
+  N4 -.- W4
+  N0>"Setting: library, TO-BE, PURE, kite level"]
+
+  classDef actor fill:#eef4fb,stroke:#7b9cc4,color:#1d3557
+  classDef wo fill:#fff7e0,stroke:#c9a23c,color:#3d3300
+  classDef note fill:#f5f5f5,stroke:#999,color:#333
+  class R,SYS actor
+  class W1,W2,W3,W4 wo
+  class N0,N2,N4 note
 ```
