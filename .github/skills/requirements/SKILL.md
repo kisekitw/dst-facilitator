@@ -48,20 +48,20 @@ Source stories: <story names and numbers>
 | Backbone (kite) | K1 <backbone activity> | K1 <backbone activity> | K2 <backbone activity> | K2 <backbone activity> |
 |---|---|---|---|---|
 | Steps | B1 <step> | B2 <step> | B3 <step> | B4 <step> |
-| Source sentences | S1-1 | S1-2,3 | S1-4 | S1-5 |
+| Source sentences | S1-1 | S1-2, S1-3 | S1-4 | S1-5 |
 | Stories (sea) | US-1 <…> (S1-1) | US-3 <…> (S1-2) | US-5 <…> (S1-4) | US-7 <…> (S1-5) |
 | | US-2 <…> (S2-1) | US-4 <…> (S1-3) | US-6 <…> (A:S1-4) | |
 | Slice 1: Walking Skeleton · goal: <one-line business goal inferred from its stories> | | | | |
 | Slice 2 · goal: <…> | | | | |
 
 ## Backbone merge / removal suggestions
-- Merge B2 + B3: <reason> (S1-2..4)
+- Merge B2 + B3: <reason> (S1-2, S1-3, S1-4)
 - Remove B4: <reason, e.g., this activity doesn't need system support>
 
 ## Open questions
 - [OPEN] <decisions the user needs to make>  ← stop here and wait for confirmation
 ```
-(`A:S1-4` means the story comes from an annotation on sentence S1-4.) Tag every decision or open question `[AGENT]`, `[USER]`, or `[OPEN]` (R8).
+`S<story>-<sentence>` = story number - sentence number (the circled number); `A:S<story>-<sentence><a/b>` = an annotation on that sentence. Tag every decision or open question `[AGENT]`, `[USER]`, or `[OPEN]` (R8).
 
 Each slice's goal is written by the facilitator, inferred from that slice's stories, and is never left blank.
 
