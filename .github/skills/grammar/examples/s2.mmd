@@ -1,0 +1,37 @@
+---
+title: S2：預約衝突，改選其他會議室 · TO-BE · DIGITALIZED · FINE
+---
+flowchart LR
+  E(["👤 員工"])
+  SYS(["🖥️ 預約系統"])
+  W1["📄 可用會議室"]
+  W2["📄 可用會議室清單"]
+  W3["📄 會議室"]
+  W4["📄 失敗原因"]
+  W5["📄 另一間會議室"]
+  W6["📄 預約"]
+  W7["📄 預約編號"]
+  E -- "① 查詢" --> W1 -- "向" --> SYS
+  SYS -- "② 提供" --> W2 -- "給" --> E
+  E -- "③ 預約" --> W3 -- "向" --> SYS
+  SYS -- "④ 回覆" --> W4 -- "給" --> E
+  E -- "⑤ 改選" --> W5 -- "向" --> SYS
+  SYS -- "⑥ 建立" --> W6
+  SYS -- "⑦ 提供" --> W7 -- "給" --> E
+
+  N0>"Setting：員工為一場會議預約會議室；複製自 S1，從 ④ 開始不同"]
+  N3>"③ 情境前提：該時段剛被他人預約"]
+  N3 -.- W3
+
+  LEG["<div style='white-space:nowrap'>橘色＝與 S1 不同的部分</div>"]
+
+  classDef actor fill:#eef4fb,stroke:#7b9cc4,color:#1d3557
+  classDef wo fill:#fff7e0,stroke:#c9a23c,color:#3d3300
+  classDef note fill:#f5f5f5,stroke:#999,color:#333
+  classDef hl fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#3E2000
+  class E,SYS actor
+  class W1,W2,W3,W6,W7 wo
+  class N0,N3 note
+  class W4,W5,LEG hl
+  %% linkStyle 6-9 = sentences ④ and ⑤ (activity + preposition arrows)
+  linkStyle 6,7,8,9 stroke:#E65100,stroke-width:2px

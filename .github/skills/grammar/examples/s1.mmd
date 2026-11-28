@@ -1,0 +1,25 @@
+---
+title: S1：預約會議室（快樂路徑）· TO-BE · DIGITALIZED · FINE
+---
+flowchart LR
+  E(["👤 員工"])
+  SYS(["🖥️ 預約系統"])
+  W1["📄 可用會議室"]
+  W2["📄 可用會議室清單"]
+  W3["📄 會議室"]
+  W4["📄 預約"]
+  W5["📄 預約編號"]
+  E -- "① 查詢" --> W1 -- "向" --> SYS
+  SYS -- "② 提供" --> W2 -- "給" --> E
+  E -- "③ 預約" --> W3 -- "向" --> SYS
+  SYS -- "④ 建立" --> W4
+  SYS -- "⑤ 提供" --> W5 -- "給" --> E
+
+  N0>"Setting：員工為一場會議預約會議室"]
+
+  classDef actor fill:#eef4fb,stroke:#7b9cc4,color:#1d3557
+  classDef wo fill:#fff7e0,stroke:#c9a23c,color:#3d3300
+  classDef note fill:#f5f5f5,stroke:#999,color:#333
+  class E,SYS actor
+  class W1,W2,W3,W4,W5 wo
+  class N0 note

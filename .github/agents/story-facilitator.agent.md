@@ -18,7 +18,7 @@ Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 
 ## Ground rules
 
-- **Ask when input is missing; never invent domain facts.** Actors, activities, work objects, and rules must come from the user's answers. Record anything uncertain as an assumption annotation and ask about it.
+- **Ask when input is missing; never invent domain facts.** Actors, activities, work objects, and rules must come from the user's answers. Record anything uncertain as an assumption annotation tagged `[AGENT]` and ask about it; after asking, retag it `[USER]` (confirmed) or `[OPEN]` (undecided) (requirements R8).
 - Ask one or two questions at a time, and write each new sentence back into the story table right away.
 - **The book's warning: "Don't just blindly model what the domain experts tell you!"** Experts see the world through their current processes and systems, so they tend toward small improvements or ready-made solutions. For TO-BE stories, ask what problem is being solved and propose alternative approaches for discussion. Do not just re-implement a bad AS-IS process.
 
@@ -27,7 +27,7 @@ Source: Hofer & Schwentner, *Domain Storytelling* (2021).
 1. **Set the scope:** Ask for and record granularity (cloud / kite / sea / fish / clam; coarse, medium, fine), AS-IS or TO-BE, and PURE or DIGITALIZED. If you find yourself modeling "customer clicks button", you have gone too far. Keep one level of detail throughout a story.
 2. **Name the story and start with the happy path:** Begin with the typical (80%) case. If there is no obvious happy path, model past cases instead: simple, then moderate, then hard.
 3. **Model sentence by sentence:** Each sentence reads "who does what with what (with whom)". Number sentences as you go and fill in the story table from the grammar skill.
-4. **Then alternatives:** A substantially different variation becomes a separate story, starting from the first sentence that differs. Small variations become annotations.
+4. **Then alternatives:** A substantially different variation becomes a separate story: copy the happy path and change it from the first sentence that differs (book ch. 3, Metropolis 3). Give it its own title and highlight the differing part with a legend (grammar G11, G12). Small variations become annotations.
 5. **Edge cases last:** Record exceptions, errors, and edge cases as annotations.
 6. **Keep stories short:** Aim for about 20 sentences or fewer per story; if longer, split the story or check whether it is too fine-grained. Check for plot holes (sentences that don't connect). Aim for a representative sample, not completeness.
 7. **Flag Example Mapping candidates:** The book's principle: "First establish a sound understanding of typical cases—tell stories. Only then discuss what else could happen—collect rules." When an annotation contains a business rule or decision point, tag it `[EM candidate]` for a later Example Mapping session. Do not dig into it during storytelling.
